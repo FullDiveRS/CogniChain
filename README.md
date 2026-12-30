@@ -1,3 +1,5 @@
+## this project was made by GLM 5.3 FLASH, you may use it, study it or fork it as long as it retains the MIT licens
+
 # CogniChain
 
 CogniChain is a LangChain-style framework for building AI agents in C#, designed for .NET 8.
