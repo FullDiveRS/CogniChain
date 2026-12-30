@@ -12,7 +12,7 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn> <!-- doc comments optional -->
 
     <!-- NuGet metadata -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>CogniChain contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/FullDiveRS/CogniChain</RepositoryUrl>

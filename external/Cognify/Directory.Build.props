@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Vendored upstream Cognify source (github.com/FullDiveRS/Cognify, MIT),
+    upstream commit 30cf90dcf3f674613fd3725b5493e7305d7bda6f.
+    Do not enforce CogniChain's strict warning policy on upstream code.
+  -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591;CA2014</NoWarn>
+  </PropertyGroup>
+</Project>

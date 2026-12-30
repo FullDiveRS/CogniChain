@@ -8,7 +8,14 @@
     <ProjectReference Include="..\CogniChain.Core\CogniChain.Core.csproj" />
     <ProjectReference Include="..\CogniChain.Agents\CogniChain.Agents.csproj" />
     <ProjectReference Include="..\CogniChain.Retrieval\CogniChain.Retrieval.csproj" />
-    <ProjectReference Include="..\..\external\Cognify\Cognify.csproj" />
+    <ProjectReference Include="..\..\external\Cognify\src\Cognify\Cognify.csproj" />
+    <!-- Cognify ≥ round-33: the embeddings / multilingual / code modules live in
+         the Cognify.Extension.Addons assembly. Referencing it registers their
+         MindBuilder module factories via a module initializer, so
+         WithEmbeddings()/WithMultilingual() resolve to real modules.
+         The CognifyEmbedder/CognifyVectorStore adapters also bind to the
+         Cognify.Embeddings types provided here. -->
+    <ProjectReference Include="..\..\external\Cognify\src\Cognify.Extension.Addons\Cognify.Extension.Addons.csproj" />
   </ItemGroup>
 
 </Project>

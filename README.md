@@ -26,7 +26,8 @@ benchmarks all use deterministic mock providers or the offline Cognify brain.
 | `CogniChain.Cognify` | The Cognify offline brain as a chat model, embedder, vector store, memory and tool bridge |
 
 The Cognify source is vendored under `external/Cognify` (MIT, from
-[FullDiveRS/Cognify](https://github.com/FullDiveRS/Cognify)) so the solution builds and the
+[FullDiveRS/Cognify](https://github.com/FullDiveRS/Cognify), tracking upstream `main`
+at commit `30cf90d` — the post-v2.1.1 `src/` layout) so the solution builds and the
 offline brain runs with zero external setup. See [docs/COGNIFY.md](docs/COGNIFY.md).
 
 ## Quickstart
@@ -233,7 +234,7 @@ var azure = new AzureOpenAIChatModel(endpoint, deployment, apiKey);
 
 ```
 src/                    the eight CogniChain packages
-external/Cognify/       vendored Cognify (MIT) — the offline brain
+external/Cognify/       vendored Cognify (MIT) — src/Cognify + src/Cognify.Extension.Addons
 tests/                  94 offline tests over every package
 samples/CogniChain.Demo console demo (LCEL, RAG, agents, streaming, Cognify, multi-agent)
 benchmarks/             micro-benchmarks with a JSON results dump
