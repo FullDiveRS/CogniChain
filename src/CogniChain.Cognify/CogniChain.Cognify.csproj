@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Deep integration between CogniChain and the Cognify offline cognitive-architecture brain: Mind-backed chat models, embeddings, vector store, memory and tool bridge.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CogniChain.Core\CogniChain.Core.csproj" />
+    <ProjectReference Include="..\CogniChain.Agents\CogniChain.Agents.csproj" />
+    <ProjectReference Include="..\CogniChain.Retrieval\CogniChain.Retrieval.csproj" />
+    <ProjectReference Include="..\..\external\Cognify\Cognify.csproj" />
+  </ItemGroup>
+
+</Project>

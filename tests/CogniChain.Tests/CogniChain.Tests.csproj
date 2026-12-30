@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Deterministic offline tests intentionally use .Result/.Wait() on completed tasks. -->
+    <NoWarn>$(NoWarn);xUnit1031</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CogniChain.Core\CogniChain.Core.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Providers.OpenAI\CogniChain.Providers.OpenAI.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Providers.Anthropic\CogniChain.Providers.Anthropic.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Providers.AzureOpenAI\CogniChain.Providers.AzureOpenAI.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Memory\CogniChain.Memory.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Retrieval\CogniChain.Retrieval.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Agents\CogniChain.Agents.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Cognify\CogniChain.Cognify.csproj" />
+  </ItemGroup>
+
+</Project>

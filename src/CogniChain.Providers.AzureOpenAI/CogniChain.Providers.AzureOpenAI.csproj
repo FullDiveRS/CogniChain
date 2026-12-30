@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Azure OpenAI chat model and embeddings provider for CogniChain (LangChain-style AI agents in C#).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CogniChain.Core\CogniChain.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,26 @@
+<Project>
+
+  <!-- Common build settings for every CogniChain project. -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn> <!-- doc comments optional -->
+
+    <!-- NuGet metadata -->
+    <Version>0.1.0</Version>
+    <Authors>CogniChain contributors</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/FullDiveRS/CogniChain</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/FullDiveRS/CogniChain</PackageProjectUrl>
+    <Description>LangChain-style framework for building AI agents in C#, with deep offline integration via Cognify.</Description>
+    <PackageTags>ai;agents;llm;langchain;cognify;rag;tools</PackageTags>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>false</IncludeSymbols>
+  </PropertyGroup>
+
+</Project>

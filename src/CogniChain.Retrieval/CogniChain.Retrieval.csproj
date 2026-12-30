@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Retrieval-augmented generation for CogniChain: document loaders, splitters, embedders, vector stores, retrievers and RAG chains.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CogniChain.Core\CogniChain.Core.csproj" />
+    <ProjectReference Include="..\CogniChain.Memory\CogniChain.Memory.csproj" />
+  </ItemGroup>
+
+</Project>

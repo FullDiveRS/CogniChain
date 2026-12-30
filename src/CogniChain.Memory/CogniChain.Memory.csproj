@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Chat memory strategies for CogniChain agents (buffer, window, token, summary — LangChain-style).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CogniChain.Core\CogniChain.Core.csproj" />
+  </ItemGroup>
+
+</Project>
