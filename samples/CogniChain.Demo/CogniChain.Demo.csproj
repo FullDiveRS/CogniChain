@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CogniChain.Core\CogniChain.Core.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Memory\CogniChain.Memory.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Retrieval\CogniChain.Retrieval.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Agents\CogniChain.Agents.csproj" />
+    <ProjectReference Include="..\..\src\CogniChain.Cognify\CogniChain.Cognify.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Data\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

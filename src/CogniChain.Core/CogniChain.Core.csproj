@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>CogniChain core: LangChain-style runnables (LCEL), prompt templates, chat models, output parsers, chains and tracing for building AI agents in C#.</Description>
+  </PropertyGroup>
+
+</Project>

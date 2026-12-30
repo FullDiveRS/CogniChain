@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>AI agents for CogniChain: tool calling, ReAct, agent executor and multi-agent teams (LangChain-style).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CogniChain.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CogniChain.Core\CogniChain.Core.csproj" />
+    <ProjectReference Include="..\CogniChain.Memory\CogniChain.Memory.csproj" />
+  </ItemGroup>
+
+</Project>
