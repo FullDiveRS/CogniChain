@@ -16,6 +16,19 @@ public sealed class CognifyBrainBuilder
     private readonly List<ITool> _tools = new();
     private bool _manualOnlyTools;
 
+    static CognifyBrainBuilder()
+    {
+        // Cognify ≥ round 33 ships the embeddings / multilingual / code ...
+        // modules in the Cognify.Extension.Addons assembly and binds them to
+        // MindBuilder via a factory registry. That registry is populated by
+        // the addon assembly's [ModuleInitializer], which the CLR only runs
+        // lazily on first use of the assembly — too late for the very first
+        // Build() in a process (the mind would silently get a
+        // "capability missing" placeholder instead of the real module).
+        // RegisterModules() is public and idempotent, so call it up front.
+        global::Cognify.AddonModuleCatalog.RegisterModules();
+    }
+
     private CognifyBrainBuilder(string name, string? description)
     {
         _name = name;

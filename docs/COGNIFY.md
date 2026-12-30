@@ -7,7 +7,17 @@ personality, goals, embeddings, multilingual, tools, code, media generation, ...
 first-class citizen: the same offline brain plugs into chains, RAG, agents and memory.
 
 The Cognify source is vendored at `external/Cognify` (MIT) so the solution builds with zero
-setup. Once Cognify publishes a NuGet package, `CogniChain.Cognify` can switch to a
+setup. The snapshot tracks upstream `main` (commit `30cf90d`, 2026-12-30, after the v2.1.1
+"cleaned" restructure): the library now lives at `external/Cognify/src/Cognify` and the
+optional modules (embeddings, multilingual, code, translation, media skills, ...) at
+`external/Cognify/src/Cognify.Extension.Addons`. CogniChain references both projects;
+referencing the Addons assembly registers the addon module factories with `MindBuilder`
+(upstream does this via a `[ModuleInitializer]`, and `CognifyBrainBuilder` additionally
+calls the public `AddonModuleCatalog.RegisterModules()` up front so the very first
+`Build()` in a process always gets real modules, not "capability missing" placeholders).
+The embedder/vector-store adapters bind to the embeddings module through its
+`Cognify.Core.ISemanticMemory` contract / concrete `Cognify.Embeddings` types.
+Once Cognify publishes a NuGet package, `CogniChain.Cognify` can switch to a
 `PackageReference` without API changes.
 
 ## The mapping
@@ -19,8 +29,8 @@ setup. Once Cognify publishes a NuGet package, `CogniChain.Cognify` can switch t
 | `MindResponse.Content` | `CognifyChatModel : IChatModel` — the brain as a chat model |
 | `MindResponse.Chain` (`ChainOfThought`) | `ChatResult.Metadata["cognify.chain_of_thought"]` (string[] of steps) |
 | `MindResponse.Confidence / StyleName / CycleNumber / RecalledMemories` | `cognify.confidence`, `cognify.style`, `cognify.cycle`, `cognify.recalled_memories` metadata |
-| `EmbeddingModule.Embed` | `CognifyEmbedder : IEmbedder` |
-| `EmbeddingStore` | `CognifyVectorStore : IVectorStore` (documents indexed for RAG are also visible to the mind) |
+| `EmbeddingModule.Embed` (in `Cognify.Extension.Addons`) | `CognifyEmbedder : IEmbedder` |
+| `EmbeddingStore` (in `Cognify.Extension.Addons`) | `CognifyVectorStore : IVectorStore` (documents indexed for RAG are also visible to the mind) |
 | `MemoryModule.Remember` | `CognifyChatMemory : IChatMemory` (mirrors every turn into the mind) |
 | `ToolModule.Registry` + `ITool` | `CognifyToolBridge.AttachTools(...)` / `AsChainTool(...)` — two-way tool adaptation |
 | `Mind.Reinforce` | `CognifyBrain.Reinforce` — reward the last reply (needs `WithSelfLearning`) |

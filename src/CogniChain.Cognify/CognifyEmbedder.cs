@@ -9,6 +9,12 @@ namespace CogniChain.Cognify;
 /// Embeddings backed by the Mind's built-in offline embedding module
 /// (hashed n-gram feature hashing — no network, no API keys).
 /// </summary>
+/// <remarks>
+/// Since upstream round 33 the embeddings module ships in the
+/// <c>Cognify.Extension.Addons</c> assembly and attaches through the
+/// <c>Cognify.Core.ISemanticMemory</c> contract; it is looked up here by its
+/// concrete type so the semantic <see cref="EmbeddingStore"/> stays reachable.
+/// </remarks>
 public sealed class CognifyEmbedder : IEmbedder
 {
     private readonly EmbeddingModule _module;
@@ -16,9 +22,10 @@ public sealed class CognifyEmbedder : IEmbedder
     /// <summary>Creates an embedder over the mind's semantic memory module.</summary>
     public CognifyEmbedder(Mind mind)
     {
-        _module = mind.SemanticMemory
+        _module = mind.Module<EmbeddingModule>()
             ?? throw new InvalidOperationException(
-                "The mind was built without embeddings. Enable them with MindBuilder.WithEmbeddings().");
+                "The mind was built without embeddings. Enable them with MindBuilder.WithEmbeddings() " +
+                "(requires a reference to Cognify.Extension.Addons).");
     }
 
     /// <inheritdoc />
@@ -48,9 +55,10 @@ public sealed class CognifyVectorStore : IVectorStore
     /// <summary>Creates a store over the mind's semantic memory.</summary>
     public CognifyVectorStore(Mind mind)
     {
-        _store = mind.SemanticMemory?.Store
+        _store = mind.Module<EmbeddingModule>()?.Store
             ?? throw new InvalidOperationException(
-                "The mind was built without embeddings. Enable them with MindBuilder.WithEmbeddings().");
+                "The mind was built without embeddings. Enable them with MindBuilder.WithEmbeddings() " +
+                "(requires a reference to Cognify.Extension.Addons).");
     }
 
     /// <summary>Creates a store over an explicit embedding store.</summary>
